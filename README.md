@@ -27,14 +27,14 @@ Time unit is the year. The constants are those of the Vensim model and are liste
 
 ## What the analysis shows
 
-With the constants of the Vensim model:
+**The propensity runs from 0 to 7.** In the decision rule the exponent on Relative Internal Talent is 1 - propensity x Baseline RV Share, and it has to stay non-negative: a positive exponent means a team with little internal talent holds back from buying, and a negative one would mean low internal talent alone makes it buy more. The exponent reaches zero at 1 / Baseline RV Share, which is 7 with the constants of the Vensim model. This is the counterpart of RHR's limit of 1 / beta.
+
+Within that range:
 
 - **Below a propensity of about 6.1** the normal point is the only rest point. No shock of any size tips the team.
-- **From about 6.1 to about 11.4** there are two stable states, the normal point and a state with all (or nearly all) of the budget on Recruited Veterans, separated by a tipping point. All in means no internal talent and output at 71% of target.
-- **At 7 the exponent on Relative Internal Talent reaches zero** and is negative above it. The part of the trap region that stays inside RHR's logic is 6.1 to 7.
-- **Above about 11.4** the normal point is unstable.
+- **From about 6.1 to 7** there are two stable states, the normal point and a state with all (or nearly all) of the budget on Recruited Veterans, separated by a tipping point. All in means no internal talent and output at 71% of target.
+- **The normal point is locally stable across the whole range.** It is approached with a damped oscillation, and recovery slows as propensity rises: about 15 years at propensity 6.5.
 - **Inside the trap region the team is fragile.** At propensity 6.5 a 3-year shock of 6.4% of output, or a 5-year shock of 4.4%, is enough to tip it. A one-year shock does not tip the team at any size below a propensity of about 6.65.
-- **The normal point is approached with a damped oscillation**, and recovery slows as propensity rises: about 15 years at propensity 6.5.
 
 ## Things to know before using the results
 
