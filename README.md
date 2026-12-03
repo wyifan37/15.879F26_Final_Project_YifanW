@@ -22,7 +22,7 @@ Time unit is the year. The constants are those of the Vensim model and are liste
 |---|---|
 | `Functions_Model.ipynb` | The model, its parameters, simulation (Euler), rest points and local stability. Every other notebook loads it with `%run Functions_Model.ipynb`. |
 | `Fig_Bifurcation_Diagram.ipynb` | Rest points against Short-term Move Propensity, with their stability (the analogue of RHR Figure 6(a)). |
-| `Fig_Rate_Level_Plots.ipynb` | The change in internal talent against internal talent (RHR Figure 4), and the same curve for a normal fraction 15% lower and higher (RHR Figure 6(b)). |
+| `Fig_Rate_Level_Plots.ipynb` | The change in internal talent against internal talent (RHR Figure 4), and the same curve for a normal fraction 30% lower and higher (RHR Figure 6(b)). |
 | `Stability_Analysis.ipynb` | The rest condition, eigenvalues at the normal and tipping points, confirmation by simulation, and the smallest temporary shock that tips the team. |
 | `Checks.ipynb` | The model rests at its normal values; steady-state formulas match simulation; the two shock experiments run in Vensim give the same outcomes; failure share under random shocks. |
 
@@ -35,7 +35,7 @@ Within that range:
 - **Below a propensity of about 6.1** the normal point is the only rest point. No shock of any size tips the team.
 - **From about 6.1 to 7** there are two stable states, the normal point and a state with all (or nearly all) of the budget on Recruited Veterans, separated by a tipping point. All in means no internal talent and output at 71% of target.
 - **The normal point is locally stable across the whole range.** It is approached with a damped oscillation, and recovery slows as propensity rises: about 15 years at propensity 6.5.
-- **A habit or a target tilted towards buying removes the healthy state.** At propensity 6.5, raising the rule's normal fraction by 26%, which is the same as a target 3.7% too high, leaves all in as the only rest point.
+- **A habit or a target tilted towards buying removes the healthy state.** At propensity 6.5, raising the rule's normal fraction by 26%, which is the same as a target 3.7% too high, leaves all in as the only rest point. Lowering it by 24% removes the trap.
 - **Inside the trap region the team is fragile.** At propensity 6.5 a 3-year shock of 6.4% of output, or a 5-year shock of 4.4%, is enough to tip it. A one-year shock does not tip the team at any size below a propensity of about 6.65.
 
 ## Things to know before using the results
