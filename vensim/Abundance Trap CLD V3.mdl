@@ -1,0 +1,569 @@
+{UTF-8}
+Second Shock Start Time=50
+	~	Year
+	~		|
+
+Shock Duration=1
+	~	Year
+	~		|
+
+Shock Size=-0.2
+	~	Dmnl
+	~		|
+
+Baseline RV Share=INITIAL ( Recruited Veterans/Output )
+	~	Dmnl
+	~		|
+
+Switch for Noise=0
+	~	Dmnl
+	~		|
+
+Switch for Second Shock=1
+	~	Dmnl
+	~		|
+
+Shock Start Time=10
+	~	Year
+	~		|
+
+Indicated Budget to RV=Budget Fraction to RV * Team Budget
+	~	Budget
+	~		|
+
+Internal Developed Veterans= INTEG (Capabiltiy Maturation-Capability Erosion,
+		Normal Internal Talent Flow * IDV Contract Length)
+	~	Player
+	~		|
+
+Mean=0
+	~	Dmnl
+	~		|
+
+Baseline Effective Internal Talent=INITIAL ( Effective Internal Talent )
+	~	Player
+	~		|
+
+Cost of TUD=0.5
+	~	Budget/Player
+	~		|
+
+Budget to Internal Talent=Team Budget - MAX(Budget to RV, RV Payroll)
+	~	Budget
+	~		|
+
+Budget to RV= INTEG (Change to Budget to RV,
+		Normal Budget Fraction to RV * Team Budget )
+	~	Budget
+	~		|
+
+Performance=Output * (1+Environmental Shock * Switch for Environmental Shock)
+	~	Player
+	~		|
+
+Budget Fraction to RV=MIN(1, Normal Budget Fraction to RV
+	    * Performance Ratio ^ "Short-term Move Propensity"
+	    * Relative Internal Talent ^ (1 - "Short-term Move Propensity" * Baseline RV Share\
+		))
+	~	Dmnl
+	~		|
+
+Environmental Shock=Switch for Noise * Pink Noise  + Shock Size * (PULSE(Shock Start Time\
+		, Shock Duration) - Switch for Second Shock * PULSE(Second Shock Start Time, Shock Duration\
+		))
+	~	Dmnl
+	~		|
+
+Pink Noise= INTEG (Change in Pink Noise,
+		0)
+	~	Dmnl
+	~		|
+
+Recruited Veterans= INTEG (External Recruiting-Retirement,
+		Desired RV)
+	~	Player
+	~		|
+
+Change in Pink Noise=(White Noise-Pink Noise)/Correlation Time
+	~	1/Year
+	~		|
+
+Change to Budget to RV=(Indicated Budget to RV-Budget to RV)/Time to Change Budget
+	~	Budget/Year
+	~		|
+
+Correlation Time=1
+	~	Year
+	~		|
+
+Cost of IDV=1
+	~	Budget/Player
+	~		|
+
+Cost of RV=1.5
+	~	Budget/Player
+	~		|
+
+Desired Talent Under Development=MAX(0,(Budget to Internal Talent - Expense on IDV))/\
+		Cost of TUD
+	~	Player
+	~		|
+
+Standard Deviation=0.1
+	~	Dmnl
+	~		|
+
+Desired RV=Budget to RV/Cost of RV
+	~	Player
+	~		|
+
+Effective Internal Talent=Internal Developed Veterans + Relative Contribution of Developing Talent\
+		 * Talent Under Development
+	~	Player
+	~		|
+
+Target Performance= INITIAL(Output)
+	~	Player
+	~		|
+
+Team Budget=20
+	~	Budget
+	~		|
+
+Expense on IDV=Cost of IDV*Internal Developed Veterans
+	~	Budget
+	~		|
+
+External Recruiting=MAX(0, (Desired RV - Recruited Veterans) / External Recruitment Delay\
+		 + Retirement)
+	~	Player/Year
+	~		|
+
+External Recruitment Delay=1
+	~	Year
+	~		|
+
+Relative Internal Talent=Effective Internal Talent/Baseline Effective Internal Talent
+	~	Dmnl
+	~		|
+
+Retirement=Recruited Veterans/RV Contract Length
+	~	Player/Year
+	~		|
+
+RV Contract Length=3
+	~	Year
+	~		|
+
+Noise Seed=1
+	~	Dmnl
+	~		|
+
+Normal Internal Talent Flow=(1 - Normal Budget Fraction to RV) * Team Budget / (Cost of TUD\
+		 * Average Maturation Lag + Cost of IDV * IDV Contract Length)
+	~	Player/Year
+	~		|
+
+Normal Budget Fraction to RV=0.2
+	~	Dmnl
+	~		|
+
+Output=Effective Internal Talent + Recruited Veterans
+	~	Player
+	~		|
+
+Switch for Environmental Shock=0
+	~	Dmnl
+	~		|
+
+Total Spending=RV Payroll + Expense on IDV + Cost of TUD * Talent Under Development
+	~	Budget
+	~		|
+
+Relative Contribution of Developing Talent=0.5
+	~	Dmnl
+	~		|
+
+Time to Change Budget=1
+	~	Year
+	~		|
+
+White Noise=Standard Deviation * SQRT ( (2- TIME STEP/Correlation Time) / (TIME STEP/\
+		Correlation Time))  * RANDOM NORMAL (-5 , 5 , Mean , 1 , Noise Seed)
+	~	Dmnl
+	~		|
+
+RV Payroll=Recruited Veterans * Cost of RV
+	~	Budget
+	~		|
+
+"Short-term Move Propensity"=1
+	~	Dmnl
+	~	Base ST Move Propensity * MAX(0, 1-Tolerable Performance Ratio/Performance \
+		Ratio)
+	|
+
+Adjustment for TUD=(Desired Talent Under Development-Talent Under Development)/TUD Adjustment Time
+	~	Player/Year
+	~		|
+
+Desired Change of TUD=Adjustment for TUD + Capabiltiy Maturation
+	~	Player/Year
+	~		|
+
+Performance Ratio=Target Performance/Performance
+	~	Dmnl
+	~	Approximate the pressure
+	|
+
+IDV Contract Length=5
+	~	Year
+	~		|
+
+Average Maturation Lag=3
+	~	Year
+	~		|
+
+TUD Adjustment Time=1
+	~	Year
+	~		|
+
+Development Starts=IF THEN ELSE ( Desired Change of TUD > 0  , Desired Change of TUD \
+		, 0 )
+	~	Player/Year
+	~		|
+
+Capability Erosion=Internal Developed Veterans/IDV Contract Length
+	~	Player/Year
+	~		|
+
+Talent Under Development= INTEG (Development Starts-TUD Pruning-Capabiltiy Maturation\
+		,
+		Desired Talent Under Development)
+	~	Player
+	~		|
+
+TUD Pruning=IF THEN ELSE ( Desired Change of TUD < 0  , -Desired Change of TUD , 0 )
+	~	Player/Year
+	~		|
+
+Capabiltiy Maturation=Talent Under Development/Average Maturation Lag
+	~	Player/Year
+	~		|
+
+********************************************************
+	.Control
+********************************************************~
+		Simulation Control Parameters
+	|
+
+FINAL TIME  = 100
+	~	Year
+	~	The final time for the simulation.
+	|
+
+INITIAL TIME  = 0
+	~	Year
+	~	The initial time for the simulation.
+	|
+
+SAVEPER  = 
+        TIME STEP
+	~	Year [0,?]
+	~	The frequency with which output is stored.
+	|
+
+TIME STEP  = 0.0625
+	~	Year [0,?]
+	~	The time step for the simulation.
+	|
+
+\\\---/// Sketch information - do not modify anything except names
+V300  Do not put anything below this section - it will be ignored
+*View 1
+$-1--1--1,0,|12||-1--1--1|-1--1--1|-1--1--1|-1--1--1|-1--1--1|96,96,106,2
+10,1,Internal Developed Veterans,824,217,64,35,3,3,0,0,-1,0,0,0,0,0,0,0,0,0
+12,2,48,1202,216,9,5,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,3,5,1,100,0,0,22,0,192,0,-1--1--1,,1|(963,216)|
+1,4,5,2,4,0,0,22,0,192,0,-1--1--1,,1|(1121,216)|
+11,5,0,1044,216,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,6,Capability Erosion,1044,249,37,25,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,7,IDV Contract Length,1137,298,41,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,8,Budget Fraction to RV,1062,770,66,27,8,3,1,0,-1,0,0,0,0,0,0,0,0,0
+10,9,"Short-term Move Propensity",955,877,51,25,8,3,1,0,-1,0,0,0,0,0,0,0,0,0
+10,10,Performance Ratio,1240,719,33,27,8,3,1,0,-1,0,0,0,0,0,0,0,0,0
+10,11,Performance,1390,487,45,12,8,3,1,0,-1,0,0,0,0,0,0,0,0,0
+1,12,1,5,1,0,43,0,0,192,0,-1--1--1,,1|(946,186)|
+1,13,7,6,1,0,45,0,0,192,0,-1--1--1,,1|(1114,250)|
+1,14,11,10,0,1,45,0,0,192,0,-1--1--1,,1|(0,0)|
+1,15,10,8,1,1,43,0,0,192,0,-1--1--1,,1|(1172,761)|
+1,16,9,8,1,1,43,0,0,192,0,-1--1--1,,1|(993,830)|
+10,17,Talent Under Development,537,223,55,26,3,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,18,20,17,100,0,0,22,0,192,0,-1--1--1,,1|(638,223)|
+1,19,20,1,4,0,0,22,0,192,0,-1--1--1,,1|(728,223)|
+11,20,0,690,223,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,21,Capabiltiy Maturation,690,255,35,24,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+12,22,48,306,225,10,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,23,25,22,100,0,0,22,0,192,0,-1--1--1,,1|(350,225)|
+1,24,25,17,4,0,0,22,0,192,0,-1--1--1,,1|(439,225)|
+11,25,0,390,225,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,26,Development Starts,390,259,53,26,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,27,TUD Adjustment Time,521,378,58,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,28,Average Maturation Lag,560,307,44,23,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,29,28,21,1,0,45,0,0,192,0,-1--1--1,,1|(634,300)|
+1,30,17,20,1,0,43,0,0,192,0,-1--1--1,,1|(636,201)|
+10,31,Desired Talent Under Development,348,498,56,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,32,Adjustment for TUD,357,345,66,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,33,17,32,1,0,45,0,0,192,0,-1--1--1,,1|(460,304)|
+1,34,31,32,1,0,43,0,0,192,0,-1--1--1,,1|(329,406)|
+10,35,Desired Change of TUD,171,367,61,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,36,32,35,1,0,43,0,0,192,0,-1--1--1,,1|(259,390)|
+1,37,35,26,1,0,0,0,0,192,0,-1--1--1,,1|(264,289)|
+1,38,27,32,1,0,45,0,0,192,0,-1--1--1,,1|(450,381)|
+12,39,48,530,17,10,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,40,42,17,100,0,0,22,0,192,0,-1--1--1,,1|(530,160)|
+1,41,42,39,4,0,0,22,0,192,0,-1--1--1,,1|(530,68)|
+11,42,0,530,117,8,6,33,3,0,0,4,0,0,0,0,0,0,0,0,0
+10,43,TUD Pruning,588,117,50,20,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,44,35,42,1,0,0,0,0,192,0,-1--1--1,,1|(286,176)|
+10,45,Cost of TUD,235,595,66,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,46,45,31,0,0,43,0,0,192,0,-1--1--1,,1|(0,0)|
+10,47,Capabiltiy Maturation,189,480,62,13,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,48,47,35,1,0,43,0,0,192,0,-1--1--1,,1|(166,422)|
+10,49,Target Performance,1427,786,53,26,8,3,1,0,-1,0,0,0,0,0,0,0,0,0
+1,50,49,10,1,1,43,0,0,192,0,-1--1--1,,1|(1306,773)|
+12,51,48,704,736,10,8,0,3,2,0,-1,0,0,0,0,0,0,0,0,0
+10,52,Recruited Veterans,1102,375,58,26,3,3,1,0,-1,0,0,0,0,0,0,0,0,0
+12,53,48,879,367,10,8,0,3,1,0,-1,0,0,0,0,0,0,0,0,0
+1,54,56,53,100,1,0,22,0,192,0,-1--1--1,,1|(925,367)|
+1,55,56,52,4,1,0,22,0,192,0,-1--1--1,,1|(1008,367)|
+11,56,0,967,367,6,8,34,3,1,0,1,0,0,0,0,0,0,0,0,0
+10,57,External Recruiting,967,402,42,27,40,3,1,0,-1,0,0,0,0,0,0,0,0,0
+12,58,48,1319,363,10,8,0,3,1,0,-1,0,0,0,0,0,0,0,0,0
+1,59,61,52,100,1,0,22,0,192,0,-1--1--1,,1|(1188,363)|
+1,60,61,58,4,1,0,22,0,192,0,-1--1--1,,1|(1269,363)|
+11,61,0,1223,363,6,8,34,3,1,0,1,0,0,0,0,0,0,0,0,0
+10,62,Retirement,1223,397,46,26,40,3,1,0,-1,0,0,0,0,0,0,0,0,0
+10,63,Team Budget,598,682,46,26,8,3,1,0,-1,0,0,0,0,0,0,0,0,0
+10,64,Cost of RV,1252,575,54,26,8,3,1,0,-1,0,0,0,0,0,0,0,0,0
+10,65,Desired RV,1173,481,38,15,8,3,1,0,-1,0,0,0,0,0,0,0,0,0
+1,66,64,65,1,1,45,0,0,192,0,-1--1--1,,1|(1248,524)|
+1,67,52,57,1,1,45,0,0,192,0,-1--1--1,,1|(1037,407)|
+1,68,65,57,1,1,43,0,0,192,0,-1--1--1,,1|(1027,487)|
+10,69,External Recruitment Delay,931,289,56,26,8,3,1,0,-1,0,0,0,0,0,0,0,0,0
+1,70,69,56,1,1,45,0,0,192,0,-1--1--1,,1|(953,338)|
+10,71,RV Contract Length,1298,467,52,26,8,3,1,0,-1,0,0,0,0,0,0,0,0,0
+1,72,52,62,1,1,0,0,0,192,0,-1--1--1,,1|(1144,417)|
+1,73,71,62,1,1,0,0,0,192,0,-1--1--1,,1|(1303,422)|
+10,74,Budget to RV,1097,538,46,26,3,3,1,0,-1,0,0,0,0,0,0,0,0,0
+12,75,48,835,535,10,8,0,3,1,0,-1,0,0,0,0,0,0,0,0,0
+1,76,78,75,100,1,0,22,0,192,0,-1--1--1,,1|(893,535)|
+1,77,78,74,4,1,0,22,0,192,0,-1--1--1,,1|(1002,535)|
+11,78,0,947,535,6,8,34,3,1,0,1,0,0,0,0,0,0,0,0,0
+10,79,Change to Budget to RV,947,572,42,29,40,3,1,0,-1,0,0,0,0,0,0,0,0,0
+10,80,Indicated Budget to RV,1013,651,37,27,8,3,1,0,-1,0,0,0,0,0,0,0,0,0
+1,81,8,80,1,1,0,0,0,192,0,-1--1--1,,1|(1061,719)|
+10,82,Team Budget,1164,595,43,13,8,2,1,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,83,82,80,1,1,0,0,0,192,0,-1--1--1,,1|(1110,623)|
+10,84,Time to Change Budget,875,479,40,22,8,3,1,0,-1,0,0,0,0,0,0,0,0,0
+1,85,84,78,1,1,0,0,0,192,0,-1--1--1,,1|(935,497)|
+1,86,80,79,1,1,0,0,0,192,0,-1--1--1,,1|(938,632)|
+1,87,74,79,1,1,0,0,0,192,0,-1--1--1,,1|(1029,587)|
+10,88,Budget to Internal Talent,594,541,65,26,3,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,89,Budget to RV,676,677,45,13,8,2,1,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,90,63,88,1,1,43,0,0,192,0,-1--1--1,,1|(571,607)|
+1,91,89,88,0,1,45,0,0,192,0,-1--1--1,,1|(0,0)|
+1,92,88,31,1,0,43,0,0,192,0,-1--1--1,,1|(488,477)|
+10,93,Cost of IDV,630,367,46,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,94,Expense on IDV,706,471,46,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,95,1,94,1,0,43,0,0,192,0,-1--1--1,,1|(786,349)|
+1,96,93,94,1,0,43,0,0,192,0,-1--1--1,,1|(682,379)|
+1,97,94,31,1,0,45,0,0,192,0,-1--1--1,,1|(515,422)|
+1,98,74,65,1,1,43,0,0,192,0,-1--1--1,,1|(1170,536)|
+10,99,RV Payroll,476,659,46,26,8,3,1,0,-1,0,0,0,0,0,0,0,0,0
+10,100,Recruited Veterans,406,754,56,13,8,2,1,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+10,101,Cost of RV,523,774,36,13,8,2,1,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,102,100,99,1,1,0,0,0,192,0,-1--1--1,,1|(410,698)|
+1,103,101,99,1,1,0,0,0,192,0,-1--1--1,,1|(518,723)|
+1,104,99,88,1,1,0,0,0,192,0,-1--1--1,,1|(488,583)|
+10,105,Normal Budget Fraction to RV,851,-77,62,26,8,3,2,0,-1,0,0,0,0,0,0,0,0,0
+10,106,Effective Internal Talent,1077,74,61,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,107,17,106,1,0,0,0,0,192,0,-1--1--1,,1|(743,98)|
+1,108,1,106,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,109,Relative Contribution of Developing Talent,1024,-41,70,17,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,110,109,106,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,111,Normal Internal Talent Flow,689,-40,51,30,8,3,2,0,-1,0,0,0,0,0,0,0,0,0
+10,112,Team Budget,512,-147,43,13,8,2,2,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+10,113,Cost of TUD,638,-173,58,20,8,2,2,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+10,114,Average Maturation Lag,765,-163,56,20,8,2,2,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+10,115,Cost of IDV,520,-83,38,13,8,2,2,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+10,116,IDV Contract Length,525,-25,65,13,8,2,2,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,117,116,111,0,2,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,118,115,111,0,2,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,119,112,111,0,2,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,120,113,111,0,2,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,121,114,111,0,2,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,122,105,111,0,2,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,123,Environmental Shock,1607,401,56,26,8,3,2,0,-1,0,0,0,0,0,0,0,0,0
+1,124,123,11,1,1,0,0,0,192,0,-1--1--1,,1|(1475,408)|
+10,125,Switch for Environmental Shock,1469,654,54,32,8,3,1,0,-1,0,0,0,0,0,0,0,0,0
+1,126,125,11,0,1,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,127,62,57,1,1,0,0,0,192,0,-1--1--1,,1|(1087,451)|
+10,128,Baseline Effective Internal Talent,1238,996,47,26,8,3,1,0,-1,0,0,0,0,0,0,0,0,0
+10,129,Effective Internal Talent,1075,1042,49,20,8,2,1,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,130,129,128,0,1,0,0,0,192,1,-1--1--1,,1|(0,0)|
+10,131,Relative Internal Talent,1114,910,60,26,8,3,1,0,-1,0,0,0,0,0,0,0,0,0
+1,132,128,131,0,1,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,133,129,131,0,1,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,134,131,8,0,1,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,135,Normal Budget Fraction to RV,897,781,58,20,8,2,1,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,136,135,8,1,1,0,0,0,192,0,-1--1--1,,1|(965,753)|
+10,137,Output,1275,191,46,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,138,106,137,1,0,0,0,0,192,0,-1--1--1,,1|(1199,119)|
+1,139,52,137,0,1,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,140,137,11,1,1,0,0,0,192,0,-1--1--1,,1|(1364,364)|
+10,141,Output,1590,843,29,13,8,2,2,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,142,141,49,1,2,0,0,0,192,1,-1--1--1,,1|(1499,835)|
+10,143,Pink Noise,1819,270,46,26,3,3,2,0,-1,0,0,0,0,0,0,0,0,0
+12,144,48,2097,273,10,8,0,3,2,0,-1,0,0,0,0,0,0,0,0,0
+1,145,147,144,100,2,0,22,0,192,0,-1--1--1,,1|(2034,273)|
+1,146,147,143,4,2,0,22,0,192,0,-1--1--1,,1|(1917,273)|
+11,147,0,1976,273,6,8,34,3,2,0,1,0,0,0,0,0,0,0,0,0
+10,148,Change in Pink Noise,1976,307,55,26,40,3,2,0,-1,0,0,0,0,0,0,0,0,0
+10,149,White Noise,1816,434,46,26,8,3,2,0,-1,0,0,0,0,0,0,0,0,0
+10,150,Standard Deviation,1874,525,30,30,8,3,2,0,-1,0,0,0,0,0,0,0,0,0
+10,151,Mean,1960,506,46,26,8,3,2,0,-1,0,0,0,0,0,0,0,0,0
+10,152,Noise Seed,2022,463,46,26,8,3,2,0,-1,0,0,0,0,0,0,0,0,0
+10,153,Correlation Time,2131,409,46,26,8,3,2,0,-1,0,0,0,0,0,0,0,0,0
+1,154,149,148,1,2,0,0,0,192,0,-1--1--1,,1|(1942,367)|
+1,155,143,148,1,2,0,0,0,192,0,-1--1--1,,1|(1852,325)|
+1,156,153,148,0,2,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,157,150,149,0,2,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,158,152,149,0,2,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,159,TIME STEP,1745,371,36,13,8,2,2,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,160,159,149,0,2,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,161,153,149,0,2,0,0,0,64,0,-1--1--1,,1|(0,0)|
+1,162,143,123,0,2,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,163,151,149,0,2,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,164,Total Spending,1489,36,46,26,8,3,2,0,-1,0,0,0,0,0,0,0,0,0
+10,165,RV Payroll,1444,-65,35,13,8,2,2,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+10,166,Expense on IDV,1577,-52,48,13,8,2,2,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+10,167,Cost of TUD,1631,38,58,20,8,2,2,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+10,168,Talent Under Development,1590,121,41,20,8,2,2,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,169,165,164,1,2,0,0,0,192,0,-1--1--1,,1|(1467,-20)|
+1,170,166,164,0,2,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,171,167,164,0,2,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,172,168,164,0,2,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,173,Baseline RV Share,1215,848,53,10,8,3,1,0,-1,0,0,0,0,0,0,0,0,0
+1,174,173,8,0,1,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,175,Recruited Veterans,1347,930,56,13,8,2,1,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+10,176,Output,1355,846,29,13,8,2,1,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,177,175,173,0,1,0,0,0,192,1,-1--1--1,,1|(0,0)|
+1,178,176,173,0,1,0,0,0,192,1,-1--1--1,,1|(0,0)|
+12,179,0,2602,265,300,200,0,15,0,0,1,0,0,0,0,0,0,0,0,0
+Performance_vs_Target_Performance
+10,180,Second Shock Start Time,1527,489,41,17,8,3,2,0,-1,0,0,0,0,0,0,0,0,0
+1,181,180,123,0,2,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,182,Shock Duration,1516,302,45,10,8,3,2,0,-1,0,0,0,0,0,0,0,0,0
+1,183,182,123,0,2,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,184,Shock Size,1607,277,32,10,8,3,2,0,-1,0,0,0,0,0,0,0,0,0
+1,185,184,123,0,2,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,186,Shock Start Time,1719,486,31,14,8,3,2,0,-1,0,0,0,0,0,0,0,0,0
+1,187,186,123,0,2,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,188,Switch for Noise,1689,287,48,10,8,3,2,0,-1,0,0,0,0,0,0,0,0,0
+1,189,188,123,0,2,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,190,Switch for Second Shock,1615,500,53,17,8,3,2,0,-1,0,0,0,0,0,0,0,0,0
+1,191,190,123,0,2,0,0,0,64,0,-1--1--1,,1|(0,0)|
+12,192,0,2627,-157,300,200,0,15,0,0,1,0,0,0,0,0,0,0,0,0
+Actual_Spending_vs_Budget
+1,193,111,1,0,3,0,0,0,64,1,-1--1--1,,1|(0,0)|
+1,194,105,74,0,3,0,0,0,64,1,-1--1--1,,1|(0,0)|
+1,195,7,1,0,3,0,0,0,64,1,-1--1--1,,1|(0,0)|
+1,196,63,74,0,3,0,0,0,64,1,-1--1--1,,1|(0,0)|
+1,197,65,52,0,3,0,0,0,64,1,-1--1--1,,1|(0,0)|
+1,198,31,17,0,3,0,0,0,64,1,-1--1--1,,1|(0,0)|
+12,199,0,2603,668,300,200,0,15,0,0,1,0,0,0,0,0,0,0,0,0
+Budget_Comparison
+12,200,0,3204,488,300,200,0,15,0,0,1,0,0,0,0,0,0,0,0,0
+Response_to_Temporary_Earnings_Shocks
+///---\\\
+:GRAPH Performance_vs_Target_Performance
+:TITLE Performance vs Target Performance
+:SCALE
+:VAR Performance
+:DATASET 
+:LINE-WIDTH 1
+:VAR Target Performance
+:DATASET 
+:LINE-WIDTH 1
+
+:GRAPH Actual_Spending_vs_Budget
+:TITLE Actual Spending vs Budget
+:SCALE
+:VAR Total Spending
+:DATASET 
+:LINE-WIDTH 1
+:VAR Team Budget
+:DATASET 
+:LINE-WIDTH 1
+
+:GRAPH Budget_Comparison
+:TITLE Budget Comparison
+:SCALE
+:VAR Budget to RV
+:DATASET 
+:LINE-WIDTH 1
+:VAR Budget to Internal Talent
+:DATASET 
+:LINE-WIDTH 1
+
+:GRAPH Response_to_Temporary_Earnings_Shocks
+:TITLE Response to Temporary Earnings Shocks
+:SCALE
+:VAR Effective Internal Talent
+:DATASET 
+:LINE-WIDTH 1
+:VAR Performance
+:DATASET 
+:LINE-WIDTH 1
+:SCALE
+:VAR Budget Fraction to RV
+:DATASET 
+:LINE-WIDTH 1
+:L<%^E!@
+1:internal Focused Response to 20% Shock.vdfx
+1:External Focused Response to 20% Shock.vdfx
+1:External Focused Response to 10% Shock.vdfx
+1:Internal Focused Response to 10% Shock.vdfx
+4:Time
+5:"Short-term Move Propensity"
+9:internal Focused Response to 20% Shock
+19:106,0
+24:0
+25:100
+26:100
+23:0
+15:0,0,0,0,0,0
+27:0,
+34:0,
+42:1
+72:0
+73:0
+95:0
+96:0
+97:0
+77:0
+78:0
+102:1
+93:0
+94:0
+92:0
+91:0
+90:0
+87:0
+75:
+43:
+103:8,8,8,3,8
+105:0,0,0,0,0,0,0,0,0,0
+104:Vensim Sans|12||0-0-0|0-0-0|-1--1--1|0-0-255|192-192-192|-1--1--1
+128:0
