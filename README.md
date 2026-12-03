@@ -22,7 +22,7 @@ Time unit is the year. The constants are those of the Vensim model and are liste
 |---|---|
 | `Functions_Model.ipynb` | The model, its parameters, simulation (Euler), rest points and local stability. Every other notebook loads it with `%run Functions_Model.ipynb`. |
 | `Fig_Bifurcation_Diagram.ipynb` | Rest points against Short-term Move Propensity, with their stability (the analogue of RHR Figure 6(a)). |
-| `Fig_Rate_Level_Plots.ipynb` | The change in internal talent against internal talent (RHR Figure 4), and the same curve for a normal fraction 30% lower and higher (RHR Figure 6(b)). |
+| `Fig_Rate_Level_Plots.ipynb` | The change in internal talent against internal talent (RHR Figure 4), the same curve for a normal fraction 30% lower and higher (RHR Figure 6(b)), and Internal Developed Veterans against their own rate of change. |
 | `Stability_Analysis.ipynb` | The rest condition, eigenvalues at the normal and tipping points, confirmation by simulation, and the smallest temporary shock that tips the team. |
 | `Checks.ipynb` | The model rests at its normal values; steady-state formulas match simulation; the two shock experiments run in Vensim give the same outcomes; failure share under random shocks. |
 
@@ -41,6 +41,7 @@ Within that range:
 ## Things to know before using the results
 
 - **Buying veterans lowers output immediately with these constants.** One unit of budget buys 0.67 of a veteran but prunes developing talent worth 1.0. There is no better-before-worse pattern.
+- **The stock of Internal Developed Veterans does not drive the trap.** A unit of internal budget buys the same effective talent as a developing player (half the contribution at half the cost) or a developed one, so once Talent Under Development has adjusted, that stock does not enter performance or the decision. The tipping happens in the budget split; the maturation lag and the life of developed veterans barely shape it.
 - **The trap needs a high propensity** because output is additive: realized performance never falls far, so the pressure to buy stays moderate.
 - **Spending can exceed the budget** after a team tips, because Internal Developed Veterans are not released when their cost exceeds the internal budget.
 - **Team Budget only scales the model.** A rich and a poor team behave identically in relative terms; Market Resource Level is not yet a separate channel.
