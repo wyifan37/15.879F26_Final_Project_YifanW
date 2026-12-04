@@ -33,7 +33,6 @@ Team Budget 20, normal Budget Fraction to RV 0.2, and one year for each of the t
 | `Fig_Bifurcation_Diagram.ipynb` | Rest points against Short-term Move Propensity, with their stability (RHR Figure 6(a)). |
 | `Fig_Rate_Level_Plots.ipynb` | The change in internal talent against internal talent (RHR Figure 4), the same curve for three habits (RHR Figure 6(b)), and Internal Developed Veterans against their own rate of change. |
 | `Stability_Analysis.ipynb` | The rest condition, eigenvalues at the normal and tipping points, confirmation by simulation, and the smallest slump that tips the team. |
-| `Checks.ipynb` | The model rests at its normal values; steady-state formulas match simulation; a Vensim run reproduced and the shock pair to run next; failure share under random shocks. |
 
 ## Running
 
